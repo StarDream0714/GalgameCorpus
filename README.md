@@ -1,0 +1,42 @@
+# GalgameCorpus
+
+一个面向日文视觉小说的个人研究工具集。用可追溯的小样研究人物如何说话、叙事如何分支、演出如何传递信息，再把可验证的观察用于原创写作练习。
+
+**这里可以跑一个没有游戏依赖的实验。** 两位朋友分别选择蓝旗和红旗，之后在同一处碰头。同一句会合对白能否让他们知道另一条路线的事？如果重新开始，旧记忆还应该留着吗？
+
+## 三分钟试用
+
+使用 Python 3.11 以上版本，建议 3.12 以上。在仓库根目录运行。使用标准库，不需要网络、模型、数据库或 API 凭据。
+
+```sh
+python -I -S -B -X utf8 scripts/acquire_ranges.py assets/plan.example.json assets/sandbox
+python -I -S -B -X utf8 scripts/selftest.py
+python -I -S -B -X utf8 scripts/selftest.py --emit-demo demo
+python -I -S -B -X utf8 scripts/check_release.py demo --actor friend --at blue1
+python -I -S -B -X utf8 scripts/check_release.py demo --actor friend --at red1
+python -I -S -B -X utf8 scripts/check_release.py demo --actor friend --at blue3
+```
+
+第一条命令只预检架空文本的一小段。第二条检查损坏、错位、越权和中断恢复等反例。第三条会在新路径写入合成交换包，再次演示请改用未占用的目录。最后三次查询应分别读到 `blue`、`red` 和空的事实集合。重点观察同一个人物随路径和时点变化的知识范围。
+
+## 研究方法
+
+| 问题 | 入口 |
+|---|---|
+| 怎样保留原始位置、时间和证据强度 | [保全与迁移](references/preservation.md) |
+| 能否用分片文件保留精确位置和多对多译文 | [数据交换契约](references/contract.md) |
+| 怎样做增量、回滚与独立恢复 | [处理流程](references/production.md) |
+| 如何区分角色、读者、作者和模型的判断 | [人物与评测](references/evaluation.md) |
+| 怎样把叙事和演出观察变成自己的创作实验 | [研究与创作](references/research.md) |
+
+## 外部资料的用途
+
+计划将 [TouchGAL 开发者 API](https://developer.touchgal.com/docs/api) 用于个人、非商业的元数据核对。由使用者按需检索少量作品，人工确认名称、别名、制作会社、发售日与条目标识。按需查看公开聚合评分、样本量和补丁元数据，标记译本的语言与版本线索。公开标签不直接证明译文质量。
+
+- 候选接口为 `GET /v1/games/search`、`GET /v1/games/{uniqueId}` 和 `GET /v1/games/{uniqueId}/patches`。默认 SFW。涉及分级作品时只在符合平台规则并明确选择后查询其元数据。
+- 初期预计日常 0–30 次请求，集中整理日按最多 100 次规划。使用本地缓存、按需更新、去重和限流，遵守实际获批额度。遇到限流停止本轮请求。离线研究页不携带凭据，不自动请求外部接口。
+- 对照 VNDB、Bangumi、ErogameScape、鲲和 Steam 时保留来源、时间、版本、原始量尺及计数。作品级评分只用于选题和创作案例比较。Steam 推荐比例只解释已确认的商店应用与筛选条件。评价不改变原文、词频、译文或人物记忆。
+
+## 公开范围
+
+本仓库从研究工程的核心备份中选取自编脚本、方法说明和虚构样例。仅用自有或获准使用的资料在本地开展研究。仓库不收录游戏本体、真实剧本或音画素材、补丁文件、下载地址、个人评论、平台数据镜像、密钥和私有研究记录。请勿在公开 issue 中粘贴这些内容。请尊重相关作品、数据源及软件各自的使用条件。

@@ -1,0 +1,21 @@
+{
+  "schema": "galgame.ranges.1",
+  "mode": "sample",
+  "batch": "demo-v1",
+  "edition": "demo.jp",
+  "scope": "Synthetic only. One line of the bundled story.txt.",
+  "max_members": 1,
+  "max_bytes": 18,
+  "items": [
+    {
+      "id": "flag",
+      "path": "story.txt",
+      "container_bytes": 85,
+      "kind": "slice",
+      "member": "demo.line.blue",
+      "offset": 19,
+      "length": 18,
+      "sha256": "4a17037b3119fcc55787a67a03ae0759a14e0df91c87eea510597b6eec594785"
+    }
+  ]
+}

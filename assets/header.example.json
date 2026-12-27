@@ -1,0 +1,11 @@
+{
+  "schema": "galgame.release.1",
+  "work": "demo",
+  "edition": "demo.jp",
+  "revision": "r1",
+  "mode": "sample",
+  "scope": "Synthetic branch and reset example",
+  "gaps": [
+    "Synthetic only. No game, save or runtime."
+  ]
+}

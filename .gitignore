@@ -1,0 +1,14 @@
+# This tree is public by design. Keep local research and credentials elsewhere.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/assets/
+!/assets/*.example.json
+!/assets/sandbox/
+!/assets/sandbox/story.txt
+!/references/
+!/references/*.md
+/references/project.md
+!/scripts/
+!/scripts/*.py
