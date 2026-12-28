@@ -27,6 +27,18 @@ python -I -S -B -X utf8 scripts/check_release.py demo --actor friend --at blue3
 python -I -S -B -X utf8 scripts/test_concordance.py
 ```
 
+## RPG 任务与人物见闻
+
+两名水手都到过码头，也都看见了渡船。只有一人听完了辨认潮声的说明。如果只看抵达标记，角色卡就可能写入另一人的记忆。
+
+[状态与人物知识](references/rpg.md)给出一个三值条件求值和路线回放示例。分别记录任务状态、实际到访和人物见闻。缺失条件保留未知，回退时按所选路线的历史重算。
+
+```sh
+python -I -S -B -X utf8 scripts/test_rpg_trace.py
+```
+
+七项合成测试涵盖阈值、非法输入、未知写入、路线切换和相同终态下的不同见闻。模块只读取调用者提供的数据。
+
 ## 研究方法
 
 | 问题 | 入口 |
