@@ -39,6 +39,14 @@ python -I -S -B -X utf8 scripts/test_rpg_trace.py
 
 七项合成测试涵盖阈值、非法输入、未知写入、路线切换和相同终态下的不同见闻。模块只读取调用者提供的数据。
 
+## 叙事证据与创作选例
+
+同一声铃被两个检索窗口重复收录，能否证明它响过两次？[叙事证据核对](references/narrative-evidence.md)用虚构的渡船故事区分原始标记、实际访问顺序、单个结果能否独立成立和模型是否指对关键行。包含分支误拼、缺答、越界和重复证据的合成测试。
+
+```sh
+python -I -S -B -X utf8 scripts/test_narrative_evidence.py
+```
+
 ## 研究方法
 
 | 问题 | 入口 |
