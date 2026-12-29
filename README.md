@@ -47,6 +47,17 @@ python -I -S -B -X utf8 scripts/test_rpg_trace.py
 python -I -S -B -X utf8 scripts/test_narrative_evidence.py
 ```
 
+## 分批采集与按需导出
+
+每作独立保存内容，同一作的增量批次可复用已经核对的字节。读本默认包含正文和展示图，配音、图像与研究材料可单独选取。用[存储与按需导出](references/storage.md)里的合成案例检查同一段文字被多次引用、原件离线和重复导出时的行为。
+
+```sh
+python -I -S -B -X utf8 scripts/storage_capture.py assets/storage.example.json assets/sandbox
+python -I -S -B -X utf8 scripts/test_storage_capture.py
+python -I -S -B -X utf8 scripts/test_storage_bundle.py
+python -I -S -B -X utf8 scripts/test_storage_plan.py
+```
+
 ## 研究方法
 
 | 问题 | 入口 |

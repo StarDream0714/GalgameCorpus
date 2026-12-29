@@ -1,0 +1,87 @@
+{
+  "schema": "galgame.storage.capture.2",
+  "work": "letters",
+  "plan": {
+    "schema": "galgame.ranges.1",
+    "mode": "sample",
+    "batch": "demo-v1",
+    "edition": "demo.jp",
+    "scope": "Synthetic text, aliases and overlapping intervals from story.txt. No real images or game files.",
+    "max_members": 5,
+    "max_bytes": 133,
+    "items": [
+      {
+        "id": "flag",
+        "path": "story.txt",
+        "container_bytes": 85,
+        "kind": "slice",
+        "member": "demo.line.blue",
+        "offset": 19,
+        "length": 18,
+        "sha256": "4a17037b3119fcc55787a67a03ae0759a14e0df91c87eea510597b6eec594785"
+      },
+      {
+        "id": "same",
+        "path": "story.txt",
+        "container_bytes": 85,
+        "kind": "slice",
+        "member": "example.same",
+        "offset": 19,
+        "length": 18,
+        "sha256": "4a17037b3119fcc55787a67a03ae0759a14e0df91c87eea510597b6eec594785"
+      },
+      {
+        "id": "short",
+        "path": "story.txt",
+        "container_bytes": 85,
+        "kind": "slice",
+        "member": "example.short",
+        "offset": 19,
+        "length": 6,
+        "sha256": "35bff7c363db575ffcb1801536e75a4a1f38083fad9a17cdfa9019c56696b515"
+      },
+      {
+        "id": "image",
+        "path": "story.txt",
+        "container_bytes": 85,
+        "kind": "slice",
+        "member": "example.image",
+        "offset": 38,
+        "length": 6,
+        "sha256": "8e4b46ee410645f4df67cb9d47f7046ef6a0f4a16428ec2b1a76fce58e322823"
+      },
+      {
+        "id": "entire",
+        "path": "story.txt",
+        "container_bytes": 85,
+        "kind": "container",
+        "member": "example.entire",
+        "offset": 0,
+        "length": 85,
+        "sha256": "9709cc3bfdd4c7b07d2cab1210fb16617aff1210c08656efe028de6b600ccbb7"
+      }
+    ]
+  },
+  "uses": {
+    "flag": {
+      "role": "text",
+      "path": "lines/blue.txt"
+    },
+    "same": {
+      "role": "text",
+      "path": "lines/alias.txt"
+    },
+    "short": {
+      "role": "text",
+      "path": "lines/word.txt"
+    },
+    "image": {
+      "role": "display",
+      "path": "covers/label.txt"
+    },
+    "entire": {
+      "role": "original",
+      "path": "sources/story.txt"
+    }
+  }
+}
